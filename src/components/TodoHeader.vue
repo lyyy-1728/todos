@@ -12,7 +12,7 @@
                     </label>
                     <label class="priority-label medium" :class="{ active: priority === 'medium' }">
                         <input type="radio" name="priority" value="medium" v-model="priority" />
-                        中
+                        常
                     </label>
                     <label class="priority-label low" :class="{ active: priority === 'low' }">
                         <input type="radio" name="priority" value="low" v-model="priority" />
@@ -35,7 +35,7 @@ export default {
         return {
             newTodo: "",
             countLimit: WORD_COUNT_LIMIT,
-            priority: "low" 
+            priority: "low"
         }
     },
     computed: {
@@ -119,7 +119,7 @@ export default {
     font-weight: bold;
     font-size: 14px;
     border-radius: 12px;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
     border: 1px solid transparent;
 }
 
@@ -189,9 +189,9 @@ export default {
     border-color: #3a5ed1;
 }
 
-.newTodo::placeholder {
-    font-style: italic;
+input.newTodo::placeholder {
     color: #999;
+    transform: skewX(-10deg);
 }
 
 .hdMsg {

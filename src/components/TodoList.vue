@@ -43,10 +43,10 @@ export default {
         getPriorityText(priority) {
             const priorityMap = {
                 urgent: '急',
-                medium: '中',
+                medium: '常',
                 low: '缓'
             };
-            return priorityMap[priority] || '中';
+            return priorityMap[priority] || '常';
         }
     }
 

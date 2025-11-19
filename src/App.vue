@@ -36,7 +36,7 @@ export default {
 
   methods: {
     addTodo(todoData) {
-      console.log("新增加的任务信息为：" + JSON.stringify(todoData));
+      JSON.stringify(todoData);
       this.todos.push({
         id: new Date(),
         txt: todoData.text,
@@ -53,7 +53,11 @@ export default {
       this.tabType = type;
     },
     clear() {
-      this.todos = [];
+      if (window.confirm('确定要清除所有任务吗？')) {
+        this.todos = [];
+        JSON.stringify(this.todos);
+      }
+
     },
     top(item) {
       // 从原数组中移除该项
@@ -66,12 +70,12 @@ export default {
         // 先将所有未置顶的项按id排序，找到当前项应插入的位置
         // 已置顶的项始终在未置顶项之前
         let insertIndex = 0;
-        
+
         // 找到第一个未置顶项的起始位置
         while (insertIndex < this.todos.length && this.todos[insertIndex].isTop) {
           insertIndex++;
         }
-        
+
         // 在未置顶项中，按id（创建时间）正序插入
         // 找到第一个id大于当前项id的位置
         for (let i = insertIndex; i < this.todos.length; i++) {
@@ -84,7 +88,7 @@ export default {
             insertIndex = i + 1;
           }
         }
-        
+
         this.todos.splice(insertIndex, 0, item);
       } else {
         // 置顶：设置isTop为true，并移到所有已置顶项的顶部
